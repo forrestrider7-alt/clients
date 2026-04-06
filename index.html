@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sales & Flow Pro - Professional Photographer PWA</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond & DM Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- React 18 UMD -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/manifest+json,{
+        'name': 'Sales & Flow Pro',
+        'short_name': 'SalesFlowPro',
+        'description': 'Professional Photographer Sales & Workflow PWA',
+        'start_url': '/',
+        'display': 'standalone',
+        'background_color': '#FAF9F6',
+        'theme_color': '#8FA68E',
+        'icons': [{
+            'src': 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiM4RkE2OEUiLz4KPHRleHQgeD0iOTYiIHk9IjExMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkNvcm1vcmFudCBHYXJhbW9uZCIgZm9udC1zaXplPSI0OCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI0ZBRjlGNiI+UyZGU7PC90ZXh0Pgo8L3N2Zz4K',
+            'sizes': '192x192',
+            'type': 'image/svg+xml'
+        }]
+    }">
+    
+    <meta name="theme-color" content="#8FA68E">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Sales & Flow Pro">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #FAF9F6 0%, #F0EFEB 100%);
+            color: #2C2C2C;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overscroll-behavior: none;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .title-font {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(143, 166, 142, 0.2);
+            box-shadow: 0 8px 32px rgba(44, 44, 44, 0.08);
+        }
+        
+        .shadow-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .shadow-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 48px rgba(44, 44, 44, 0.12);
+        }
+        
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .status-lead { background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #92400E; }
+        .status-inquiry { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); color: #1E40AF; }
+        .status-booked { background: linear-gradient(135deg, #D1FAE5, #A7F3D0); color: #065F46; }
+        .status-paid { background: linear-gradient(135deg, #F3E8FF, #E9D5FF); color: #7C3AED; }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: env(safe-area-inset-left) env(safe-area-inset-right);
+                padding-top: env(safe-area-inset-top);
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .script-copy {
+            user-select: all;
+            cursor: pointer;
+        }
+        
+        .script-copy:hover {
+            background: rgba(143, 166, 142, 0.1);
+        }
+    </style>
+</head>
+<body class="max-w-md mx-auto min-h-screen">
+    <div id="root"></div>
+    
+    <script>
+        // Service Worker Registration for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('data:text/javascript;base64,dmFyIGNhY2hlTmFtZT0nU2FsZXNGbG93UHJvJzsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZXZlbnQgPT4geyAKICBldmVudC53YWl0VW50aWwoKSAudGhlbigwKSAudGhlbihyZWdpc3Rlcik7IAogIGV2ZW50LndhaXRVbnRpbCgpLnRoZW4oKCkgPT4gZXZlbnQuc291cmNlU2tpcCgpLmNsaW1lKCgpKSk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2ZldGNoJywgZXZlbnQgPT4gewogIGV2ZW50LnJlc3BvbmRXaXRoKGV2ZW50LnJlcXVlc3QudXJsLnN0YXJ0c1dpdGgoJy8nKSB8fCBldmVudC5yZXNwb25kV2l0aChmZXRjaChldmVudC5yZXF1ZXN0KSkpOwp9KTs=');
+            });
+        }
+
+        // React Application
+        const { useState, useEffect, useCallback } = React;
+
+        // Custom Hook for LocalStorage
+        const useLocalStorage = (key, initialValue) => {
+            const [storedValue, setStoredValue] = useState(() => {
+                try {
+                    const item = window.localStorage.getItem(key);
+                    return item ? JSON.parse(item) : initialValue;
+                } catch (error) {
+                    return initialValue;
+                }
+            });
+
+            const setValue = useCallback((value) => {
+                try {
+                    setStoredValue(value);
+                    window.localStorage.setItem(key, JSON.stringify(value));
+                } catch (error) {
+                    console.error('LocalStorage error:', error);
+                }
+            }, [key]);
+
+            return [storedValue, setValue];
+        };
+
+        // Status Component
+        const StatusBadge = ({ status }) => {
+            const statusClasses = {
+                'Lead': 'status-lead',
+                'Inquiry': 'status-inquiry',
+                'Booked': 'status-booked',
+                'Paid': 'status-paid'
+            };
+
+            return React.createElement('span', {
+                className: `status-badge ${statusClasses[status] || 'status-lead'} px-3 py-1 text-xs font-semibold tracking-wide`
+            }, status);
+        };
+
+        // Lead Form Component
+        const LeadForm = ({ onAddLead, editingLead, onEditLead }) => {
+            const [name, setName] = useState(editingLead ? editingLead.name : '');
+            const [niche, setNiche] = useState(editingLead ? editingLead.niche : '');
+            const [status, setStatus] = useState(editingLead ? editingLead.status : 'Lead');
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                if (name.trim() && niche.trim()) {
+                    const lead = { id: editingLead ? editingLead.id : Date.now(), name: name.trim(), niche: niche.trim(), status };
+                    if (editingLead) {
+                        onEditLead(lead);
+                    } else {
+                        onAddLead(lead);
+                    }
+                    setName('');
+                    setNiche('');
+                    setStatus('Lead');
+                }
+            };
+
+            return React.createElement('form', {
+                onSubmit: handleSubmit,
+                className: 'glass p-6 rounded-2xl shadow-hover mb-6 fade-in'
+            }, [
+                React.createElement('h3', {
+                    className: 'title-font text-2xl font-medium text-slate-800 mb-6 text-center',
+                    key: 'title'
+                }, editingLead ? 'Edit Lead' : 'New Lead'),
+                
+                React.createElement('div', { className: 'space-y-4', key: 'inputs' }, [
+                    React.createElement('input', {
+                        type: 'text',
+                        placeholder: 'Client Name',
+                        value: name,
+                        onChange: (e) => setName(e.target.value),
+                        className: 'w-full p-4 bg-white/70 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sage focus:border-transparent focus:outline-none text-lg placeholder-slate-400 transition-all duration-200',
+                        required: true,
+                        key: 'name'
+                    }),
+                    
+                    React.createElement('input', {
+                        type: 'text',
+                        placeholder: 'Niche (Fashion, Influencer, Pet, etc.)',
+                        value: niche,
+                        onChange: (e) => setNiche(e.target.value),
+                        className: 'w-full p-4 bg-white/70 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sage focus:border-transparent focus:outline-none text-lg placeholder-slate-400 transition-all duration-200',
+                        required: true,
+                        key: 'niche'
+                    }),
+                    
+                    React.createElement('select', {
+                        value: status,
+                        onChange: (e) => setStatus(e.target.value),
+                        className: 'w-full p-4 bg-white/70 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sage focus:border-transparent focus:outline-none text-lg appearance-none bg-no-repeat bg-right',
+                        style: { backgroundImage: "url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE5IDcgTDExIDE1IEw3IDcgWiIgZmlsbD0iIzhGQTY4RSIvPgo8L3N2Zz4K')" },
+                        key: 'status'
+                    }, [
+                        React.createElement('option', { value: 'Lead', key: 'lead' }, 'Lead'),
+                        React.createElement('option', { value: 'Inquiry', key: 'inquiry' }, 'Inquiry'),
+                        React.createElement('option', { value: 'Booked', key: 'booked' }, 'Booked'),
+                        React.createElement('option', { value: 'Paid', key: 'paid' }, 'Paid')
+                    ])
+                ]),
+                
+                React.createElement('button', {
+                    type: 'submit',
+                    className: 'w-full mt-6 bg-gradient-to-r from-sage to-emerald-500 hover:from-emerald-500 hover:to-sage text-white font-semibold py-4 px-8 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 text-lg',
+                    key: 'submit'
+                }, editingLead ? 'Update Lead' : 'Add Lead')
+            ]);
+        };
+
+        // Single Lead Component
+        const LeadItem = ({ lead, onEdit, onDelete, onStatusChange }) => {
+            const [showActions, setShowActions] = useState(false);
+
+            return React.createElement('div', {
+                className: 'glass p-6 rounded-2xl shadow-hover mb-4 relative group fade-in',
+                onMouseEnter: () => setShowActions(true),
+                onMouseLeave: () => setShowActions(false)
+            }, [
+                React.createElement('div', { className: 'flex items-start justify-between mb-4', key: 'header' }, [
+                    React.createElement('div', { className: 'flex-1 min-w-0', key: 'info' }, [
+                        React.createElement('h4', {
+                            className: 'title-font text-xl font-medium text-slate-800 truncate',
+                            key: 'name'
+                        }, lead.name),
+                        
+                        React.createElement('p', {
+                            className: 'text-slate-600 mt-1 text-lg',
+                            key: 'niche'
+                        }, lead.niche)
+                    ]),
+                    
+                    React.createElement(StatusBadge, { status: lead.status, key: 'status' })
+                ]),
+                
+                showActions && React.createElement('div', {
+                    className: 'absolute top-4 right-4 flex space-x-2 opacity-0 group-hover:opacity-100 transition-all duration-200',
+                    key: 'actions'
+                }, [
+                    React.createElement('button', {
+                        onClick: () => onEdit(lead),
+                        className: 'w-10 h-10 bg-blue-100 hover:bg-blue-200 text-blue-600 rounded-xl flex items-center justify-center text-sm font-medium transition-all duration-200 shadow-sm hover:shadow-md',
+                        key: 'edit',
+                        title: 'Edit'
+                    }, React.createElement('svg', {
+                        className: 'w-5 h-5',
+                        fill: 'none',
+                        stroke: 'currentColor',
+                        viewBox: '0 0 24 24'
+                    }, React.createElement('path', {
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round',
+                        strokeWidth: 2,
+                        d: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z'
+                    }))),
+                    
+                    React.createElement('button', {
+                        onClick: () => onDelete(lead.id),
+                        className: 'w-10 h-10 bg-red-100 hover:bg-red-200 text-red-600 rounded-xl flex items-center justify-center text-sm font-medium transition-all duration-200 shadow-sm hover:shadow-md',
+                        key: 'delete',
+                        title: 'Delete'
+                    }, React.createElement('svg', {
+                        className: 'w-5 h-5',
+                        fill: 'none',
+                        stroke: 'currentColor',
+                        viewBox: '0 0 24 24'
+                    }, React.createElement('path', {
+                        strokeLinecap: 'round',
+                        strokeLinejoin: 'round',
+                        strokeWidth: 2,
+                        d: 'M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16'
+                    })))
+                ])
+            ]);
+        };
+
+        // CRM Component
+        const CRM = () => {
+            const [leads, setLeads] = useLocalStorage('salesflow-leads', []);
+            const [editingLead, setEditingLead] = useState(null);
+            const [showForm, setShowForm] = useState(false);
+
+            const addLead = (lead) => {
+                setLeads([...leads, lead]);
+                setShowForm(false);
+            };
+
+            const editLead = (updatedLead) => {
+                setLeads(leads.map(lead => lead.id === updatedLead.id ? updatedLead : lead));
+                setEditingLead(null);
+            };
+
+            const deleteLead = (id) => {
+                setLeads(leads.filter(lead => lead.id !== id));
+            };
+
+            const updateStatus = (id, newStatus) => {
+                setLeads(leads.map(lead => 
+                    lead.id === id ? { ...lead, status: newStatus } : lead
+                ));
+            };
+
+            return React.createElement('div', { className: 'container px-6 py-8 max-w-md mx-auto', key: 'crm' }, [
+                React.createElement('div', { className: 'text-center mb-12', key: 'header' }, [
+                                        React.createElement('h1', {
+                        className: 'title-font text-4xl md:text-5xl font-light text-slate-800 mb-4 leading-tight',
+                        key: 'title'
+                    }, 'Sales & Flow'),
+                    
+                    React.createElement('p', {
+                        className: 'text-xl text-slate-600 font-medium',
+                        key: 'subtitle'
+                    }, 'Pro Photographer Workflow')
+                ]),
+                
+                !showForm && !editingLead && React.createElement('div', {
+                    className: 'text-center mb-8',
+                    key: 'add-button-container'
+                }, React.createElement('button', {
+                    onClick: () => setShowForm(true),
+                    className: 'w-full bg-gradient-to-r from-sage to-emerald-500 hover:from-emerald-500 hover:to-sage text-white font-semibold py-5 px-8 rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 text-lg shadow-hover',
+                    key: 'add-lead-btn'
+                }, '+ New Lead')),
+                
+                (showForm || editingLead) && React.createElement(LeadForm, {
+                    onAddLead: addLead,
+                    editingLead: editingLead,
+                    onEditLead: editLead,
+                    key: 'lead-form'
+                }, null),
+                
+                React.createElement('div', { className: 'space-y-4 mb-12', key: 'leads-list' }, 
+                    leads.map(lead => 
+                        React.createElement(LeadItem, {
+                            lead: lead,
+                            onEdit: setEditingLead,
+                            onDelete: deleteLead,
+                            key: lead.id
+                        }, null)
+                    )
+                ),
+                
+                leads.length > 0 && React.createElement('div', {
+                    className: 'text-center space-y-2',
+                    key: 'stats'
+                }, [
+                    React.createElement('p', {
+                        className: 'text-2xl font-semibold text-slate-800 title-font',
+                        key: 'count'
+                    }, `${leads.length} ${leads.length === 1 ? 'Lead' : 'Leads'}`),
+                    
+                    React.createElement('div', {
+                        className: 'flex justify-center space-x-4 text-sm text-slate-500',
+                        key: 'status-count'
+                    }, [
+                        React.createElement('span', { key: 'paid' }, `💰 Paid: ${leads.filter(l => l.status === 'Paid').length}`),
+                        React.createElement('span', { key: 'booked' }, `📅 Booked: ${leads.filter(l => l.status === 'Booked').length}`)
+                    ])
+                ])
+            ]);
+        };
+
+        // Scripts Data
+        const scriptsData = {
+            EN: {
+                'Fashion Boutique': `Subject: Exclusive Collaboration Opportunity for [Boutique Name]
+    
+Hi [Owner's Name],
+    
+I'm [Your Name], a professional photographer specializing in luxury fashion storytelling. I noticed your stunning collections at [Boutique Name] and would love to create a limited collaboration.
+    
+What I propose:
+- 2-hour premium studio shoot with professional model
+- 25+ edited high-res images for your website/social
+- Behind-the-scenes content for your stories
+- Investment: €1,200 (includes model fee, studio, editing)
+    
+This collaboration will elevate your brand's visual identity and drive sales. Can we schedule a quick call this week?
+    
+Best regards,
+[Your Name]
+[Your Phone]
+[Your Website/IG]`,
+                
+                'Influencer': `Subject: Let's Create Viral Content Together
+    
+Hey [Influencer Name],
+    
+Loved your recent [specific post/content]! I'm a fashion photographer who works with top influencers to create scroll-stopping content.
+    
+My offer:
+- Professional studio shoot (1.5 hours)
+- 20+ edited images + 5 Reels-ready videos
+- Posing direction & styling consultation
+- €800 investment (includes everything)
+    
+Your aesthetic + my production = content that converts. DM me "SHOOT" if interested!
+    
+[Your Name]
+[Your IG Handle]`,
+                
+                'Pet Fashionista': `Subject: Luxury Pet Portrait Session for [Pet Name]
+    
+Hello [Owner's Name],
+    
+Your [Pet Name] is absolutely photogenic! I specialize in high-end pet fashion photography that makes Instagram-famous pups look like supermodels.
+    
+Package includes:
+- Private studio session with custom backdrop
+- Professional lighting & styling
+- 15+ edited images (digital + prints available)
+- €650 complete package
+    
+Let's capture [Pet Name]'s star quality! Available dates next week.
+    
+Woofs & regards,
+[Your Name]`
+            },
+            
+            IT: {
+                'Fashion Boutique': `Oggetto: Opportunità di Collaborazione Esclusiva per [Nome Boutique]
+
+Ciao [Nome Proprietario],
+
+Sono [Tuo Nome], fotografo professionista specializzato in storytelling di moda di lusso. Ho ammirato le vostre splendide collezioni da [Nome Boutique] e vorrei creare una collaborazione limitata.
+
+La mia proposta:
+- Shooting studio premium di 2 ore con modella professionista
+- 25+ immagini ad alta risoluzione editate per sito/social
+- Contenuti behind-the-scenes per le storie
+- Investimento: €1.200 (include modella, studio, editing)
+
+Questa collaborazione eleverà l'identità visiva del vostro brand. Possiamo fissare una chiamata questa settimana?
+
+Cordiali saluti,
+[Tuo Nome]`,
+                
+                'Influencer': `Oggetto: Creiamo Contenuti Virali Insieme
+
+Ciao [Nome Influencer],
+
+Adoro il tuo recente [post/contenuto specifico]! Sono un fotografo di moda che lavora con i migliori influencer per creare contenuti mozzafiato.
+
+La mia offerta:
+- Shooting studio professionale (1,5 ore)
+- 20+ immagini editate + 5 video pronti per Reels
+- Direzione posing e consulenza styling
+- €800 investimento (tutto incluso)
+
+Il tuo stile + la mia produzione = contenuti che convertono. Scrivimi "SHOOT" se interessata!
+
+[Tuo Nome]`,
+                
+                'Pet Fashionista': `Oggetto: Sessione Ritratto Pet di Lusso per [Nome Pet]
+
+Ciao [Nome Proprietario],
+
+Il tuo [Nome Pet] è fotogenico! Specializzato in fotografia pet fashion di alto livello che trasforma i cagnolini in supermodelle Instagram.
+
+Pacchetto include:
+- Sessione studio privata con backdrop custom
+- Illuminazione professionale e styling
+- 15+ immagini editate (digitali + stampe disponibili)
+- €650 pacchetto completo
+
+Catturiamo il talento da star di [Nome Pet]! Date disponibili prossima settimana.
+
+Bau & saluti,
+[Tuo Nome]`
+            },
+            
+            RU: {
+                'Fashion Boutique': `Тема: Эксклюзивное предложение по сотрудничеству для [Название бутика]
+
+Здравствуйте, [Имя владельца],
+
+Я [Ваше имя], профессиональный фотограф, специализирующийся на luxury fashion. Увидел ваши потрясающие коллекции в [Название бутика] и хотел бы предложить лимитированное сотрудничество.
+
+Мое предложение:
+- 2-часовая премиум съемка в студии с профессиональной моделью
+- 25+ отредактированных фото высокого разрешения
+- Behind-the-scenes контент для сторис
+- Инвестиция: €1200 (модель, студия, ретушь включены)
+
+Это сотрудничество выведет визуальную идентичность вашего бренда на новый уровень. Можем созвониться на этой неделе?
+
+С уважением,
+[Ваше имя]`,
+                
+                'Influencer': `Тема: Создаем вирусный контент вместе
+
+Привет, [Имя инфлюенсера],
+
+Обожаю твой последний [пост/контент]! Я fashion-фотограф, работаю с топ-инфлюенсерами, создавая контент, который останавливает скроллинг.
+
+Предлагаю:
+- Профессиональная студийная съемка (1,5 часа)
+- 20+ отредактированных фото + 5 видео для Reels
+- Работа с позами и стайлинг-консультация
+- €800 (все включено)
+
+Твой стиль + моя постановка = контент, который продает. Пиши "SHOOT", если интересно!`,
+                
+                'Pet Fashionista': `Тема: Люксовый портрет для [Имя питомца]
+
+Здравствуйте, [Имя владельца],
+
+Ваш [Имя питомца] просто создан для камеры! Специализируюсь на高端 pet fashion фото, делаю из собак Instagram-супермоделей.
+
+В пакет входит:
+- Приватная студийная сессия с кастомным бэкграундом
+- Профессиональный свет и стайлинг
+- 15+ отредактированных фото
+- €650 полный пакет
+
+Запечатлим звездность вашего [Имя питомца]! Свободные даты на следующей неделе.
+
+С уважением,
+[Ваше имя]`
+            }
+        };
+
+        // Script Component
+        const ScriptItem = ({ scriptKey, scriptText, onCopy }) => {
+            return React.createElement('div', {
+                className: 'glass p-6 rounded-2xl shadow-hover mb-6 cursor-pointer script-copy hover:bg-green-50/50 transition-all duration-200',
+                onClick: () => {
+                    navigator.clipboard.writeText(scriptText);
+                    onCopy(scriptKey);
+                }
+            }, [
+                React.createElement('div', { className: 'flex items-center justify-between mb-4', key: 'header' }, [
+                    React.createElement('h4', {
+                        className: 'title-font text-xl font-medium text-slate-800',
+                        key: 'title'
+                    }, scriptKey),
+                    
+                    React.createElement('div', {
+                        className: 'flex items-center space-x-2 text-emerald-600',
+                        key: 'copy'
+                    }, [
+                        React.createElement('svg', {
+                            className: 'w-5 h-5',
+                            fill: 'currentColor',
+                            viewBox: '0 0 20 20'
+                        }, React.createElement('path', {
+                            d: 'M8 2a1 1 0 000 2h2a1 1 0 100-2H8zM11 7H9a1 1 0 100 2h2a1 1 0 100-2zM8 12a1 1 0 100 2h2a1 1 0 100-2H8z'
+                        })),
+                        
+                        React.createElement('span', {
+                            className: 'text-sm font-medium',
+                            key: 'text'
+                        }, 'Copy')
+                    ])
+                ]),
+                
+                React.createElement('div', {
+                    className: 'script-preview bg-white/50 p-4 rounded-xl text-sm leading-relaxed max-h-48 overflow-y-auto text-slate-700',
+                    key: 'preview'
+                }, scriptText.slice(0, 300) + (scriptText.length > 300 ? '...' : ''))
+            ]);
+        };
+
+        // Scripts Module Component
+        const ScriptsModule = () => {
+            const [language, setLanguage] = useState('EN');
+            const [copiedScript, setCopiedScript] = useState(null);
+            const [showCopied, setShowCopied] = useState(false);
+
+            const handleCopy = (scriptKey) => {
+                setCopiedScript(scriptKey);
+                setShowCopied(true);
+                setTimeout(() => setShowCopied(false), 2000);
+            };
+
+            return React.createElement('div', { className: 'p-6', key: 'scripts' }, [
+                React.createElement('div', { className: 'text-center mb-8', key: 'header' }, [
+                    React.createElement('h2', {
+                        className: 'title-font text-3xl font-light text-slate-800 mb-2',
+                        key: 'title'
+                    }, 'Sales Scripts'),
+                    
+                    React.createElement('div', { className: 'flex justify-center mb-6', key: 'lang-selector' }, [
+                        React.createElement('select', {
+                            value: language,
+                            onChange: (e) => setLanguage(e.target.value),
+                            className: 'glass px-4 py-2 rounded-xl text-lg font-medium bg-white/70 focus:ring-2 focus:ring-sage focus:outline-none appearance-none',
+                            style: { backgroundImage: "url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE5IDcgTDExIDE1IEw3IDcgWiIgZmlsbD0iIzgwRjhBRiIvPgo8L3N2Zz4K')" }
+                        }, [
+                            React.createElement('option', { value: 'EN', key: 'en' }, '🇺🇸 English'),
+                            React.createElement('option', { value: 'IT', key: 'it' }, '🇮🇹 Italiano'),
+                            React.createElement('option', { value: 'RU', key: 'ru' }, '🇷🇺 Русский')
+                        ])
+                    ])
+                ]),
+                
+                scriptsData[language] && Object.entries(scriptsData[language]).map(([key, text]) => 
+                    React.createElement(ScriptItem, {
+                        scriptKey: key,
+                        scriptText: text,
+                        onCopy: handleCopy,
+                        key: key
+                    }, null)
+                ),
+                
+                showCopied && React.createElement('div', {
+                    className: 'fixed top-4 right-4 glass px-6 py-4 rounded-2xl shadow-2xl text-emerald-700 font-semibold flex items-center space-x-2 z-50 animate-pulse',
+                    key: 'copied-toast'
+                }, [
+                    React.createElement('svg', {
+                        className: 'w-5 h-5',
+                        fill: 'currentColor',
+                        viewBox: '0 0 20 20'
+                    }, React.createElement('path', {
+                        fillRule: 'evenodd',
+                        d: 'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z',
+                        clipRule: 'evenodd'
+                    })),
+                    React.createElement('span', { key: 'text' }, `Copied: ${copiedScript}`)
+                ])
+            ]);
+        };
+
+        // Objection Responses
+        const objectionResponses = {
+            EN: {
+                'Too Expensive': `I understand budget is important. Let me show you the value:
+                
+✅ 25+ professionally edited high-res images (worth €2,500+)
+✅ Studio, lighting, model coordination included
+✅ Content that drives sales/bookings for 12+ months
+✅ My clients see 3-5x ROI within first month
+
+This is an investment in your brand's growth, not an expense. Which package feels right for your goals?`,
+                
+                'I want RAWs': `I provide RAW files + fully edited finals (industry standard).
+                
+RAW files give you:
+- Full creative control
+- Backup for future edits
+- Commercial licensing rights
+
+My signature editing adds:
+- Color correction & skin retouching
+- Perfect lighting balance
+- Luxury fashion aesthetic
+
+Both included in every package.`,
+                
+                'I need to think': `Completely understand. Most of my best clients needed time to decide.
+                
+Quick question: What's the ONE main reason holding you back?
+- Budget?
+- Timing? 
+- Creative vision?
+
+I'll send you my portfolio + 3 custom moodboards for your brand by tomorrow morning. Sound good?`
+            },
+            
+            IT: {
+                'Too Expensive': `Capisco che il budget è importante. Vediamo il valore:
+                
+✅ 25+ immagini professionali editate (valore €2.500+)
+✅ Studio, luci, coordinamento modella incluso
+✅ Contenuti che generano vendite per 12+ mesi
+✅ ROI 3-5x nel primo mese
+
+È un investimento nella crescita del brand. Quale pacchetto è giusto per i tuoi obiettivi?`,
+                
+                'I want RAWs': `Fornisco file RAW + finali editati completamente (standard industriale).
+                
+I RAW ti danno:
+- Controllo creativo totale
+- Backup per editing futuri
+- Diritti commerciali completi
+
+La mia editing signature aggiunge:
+- Correzione colore e ritocco pelle
+- Bilanciamento luci perfetto
+- Estetica luxury fashion
+
+Entrambi inclusi in ogni pacchetto.`,
+                
+                'I need to think': `Perfetto. I miei migliori clienti hanno avuto bisogno di tempo.
+                
+Domanda veloce: Qual è il PRINCIPALE motivo che ti frena?
+- Budget?
+- Timing?
+- Visione creativa?
+
+Ti mando portfolio + 3 moodboard personalizzati entro domani mattina. Va bene?`
+            }
+        };
+
+        // Objection Buster Component
+        const ObjectionBuster = () => {
+            const [language, setLanguage] = useState('EN');
+            const [selectedObjection, setSelectedObjection] = useState(null);
+
+            return React.createElement('div', { className: 'p-6', key: 'objections' }, [
+                React.createElement('h2', {
+                    className: 'title-font text-3xl font-light text-slate-800 text-center mb-8',
+                    key: 'title'
+                }, 'Objection Buster'),
+                
+                React.createElement('div', { className: 'flex justify-center mb-8', key: 'lang' }, [
+                    React.createElement('select', {
+                        value: language,
+                        onChange: (e) => setLanguage(e.target.value),
+                        className: 'glass px-4 py-2 rounded-xl text-lg font-medium bg-white/70 focus:ring-2 focus:ring-sage'
+                    }, [
+                        React.createElement('option', { value: 'EN', key: 'en' }, '🇺🇸 English'),
+                        React.createElement('option', { value: 'IT', key: 'it' }, '🇮🇹 Italiano')
+                    ])
+                ]),
+                
+                React.createElement('div', { className: 'grid gap-4 mb-8', key: 'buttons' }, 
+                    Object.keys(objectionResponses[language]).map(objection =>
+                        React.createElement('button', {
+                            key: objection,
+                            onClick: () => setSelectedObjection(objection),
+                            className: `glass p-6 rounded-2xl text-left shadow-hover hover:shadow-xl transition-all duration-200 ${selectedObjection === objection ? 'ring-2 ring-sage bg-green-50/50                            ' : ''}`
+                        }, objection)
+                    )
+                ),
+                
+                selectedObjection && React.createElement('div', {
+                    className: 'glass p-6 rounded-2xl shadow-xl max-h-96 overflow-y-auto script-copy',
+                    key: 'response',
+                    onClick: () => {
+                        navigator.clipboard.writeText(objectionResponses[language][selectedObjection]);
+                    }
+                }, [
+                    React.createElement('div', {
+                        className: 'flex items-center justify-between mb-4',
+                        key: 'header'
+                    }, [
+                        React.createElement('h4', {
+                            className: 'title-font text-xl font-semibold text-slate-800',
+                            key: 'title'
+                        }, `Response to: "${selectedObjection}"`),
+                        
+                        React.createElement('div', {
+                            className: 'flex items-center space-x-2 text-emerald-600 cursor-pointer',
+                            key: 'copy'
+                        }, [
+                            React.createElement('svg', { className: 'w-5 h-5', fill: 'currentColor', viewBox: '0 0 20 20' }, 
+                                React.createElement('path', { d: 'M8 2a1 1 0 000 2h2a1 1 0 100-2H8zM11 7H9a1 1 0 100 2h2a1 1 0 100-2zM8 12a1 1 0 100 2h2a1 1 0 100-2H8z' })
+                            ),
+                            React.createElement('span', { key: 'text', className: 'font-medium' }, 'Copy Response')
+                        ])
+                    ]),
+                    
+                    React.createElement('div', {
+                        className: 'text-slate-700 leading-relaxed text-sm',
+                        key: 'content'
+                    }, objectionResponses[language][selectedObjection])
+                ])
+            ]);
+        };
+
+        // On-Set Director Commands
+        const directorCommands = {
+            EN: {
+                Models: [
+                    'Chin down, eyes up - give me that mysterious gaze',
+                    'Shoulders back, breathe into your collarbone',
+                    'Extend your neck like a swan, soft hands',
+                    'Pop that hip, elongate the other leg',
+                    'Cross arms at wrists, tilt head 15° left',
+                    'Hand on hip, opposite shoulder forward',
+                    'Look over shoulder, hair fall naturally',
+                    'S-shape spine, weight on back foot',
+                    'Both hands in hair, relaxed face',
+                    'Walk towards me, stop on 3-2-1'
+                ],
+                Dogs: [
+                    'SIT - perfect! Hold that ear perk',
+                    'Treat up high, eyes to camera',
+                    'Paw up, good boy/girl!',
+                    'Head tilt - YES! Freeze there',
+                    'Look left, then snap to camera',
+                    'Down on belly, chin on paws',
+                    'Jump straight up - 3-2-1!',
+                    'Shake paw, smile for camera',
+                    'Roll over, stay on back',
+                    'Run to mark, sit pretty!'
+                ]
+            },
+            IT: {
+                Models: [
+                    'Mento giù, occhi su - quelo sguardo misterioso',
+                    'Spalle indietro, respiro nel colletto',
+                    'Collo da cigno, mani morbide',
+                    'Fianchi fuori, gamba allungata',
+                    'Braccia incrociate ai polsi, testa 15° sinistra',
+                    'Mano su fianchi, spalla opposta avanti',
+                    'Sguardo oltre spalla, capelli naturali',
+                    'S-spina dorsale, peso su piede posteriore',
+                    'Entrambe mani nei capelli, viso rilassato',
+                    'Cammina verso di me, ferma su 3-2-1'
+                ],
+                Dogs: [
+                    'SEDUTO - perfetto! Mantieni orecchie dritte',
+                    'Pezzo alto, occhi in camera',
+                    'Zampa su, bravo!',
+                    'Testa inclinata - SÌ! Resta lì',
+                    'Guarda sinistra, poi scatta su camera',
+                    'Giù sulla pancia, muso sulle zampe',
+                    'Salta dritto su - 3-2-1!',
+                    'Stringi zampa, sorriso per camera',
+                    'Girati, resta sulla schiena',
+                    'Corri al segno, siediti bello!'
+                ]
+            }
+        };
+
+        // On-Set Director Component
+        const OnSetDirector = () => {
+            const [language, setLanguage] = useState('EN');
+            const [category, setCategory] = useState('Models');
+
+            return React.createElement('div', { className: 'p-6', key: 'director' }, [
+                React.createElement('h2', {
+                    className: 'title-font text-3xl font-light text-slate-800 text-center mb-8',
+                    key: 'title'
+                }, 'On-Set Director'),
+                
+                React.createElement('div', { className: 'flex flex-col sm:flex-row gap-4 justify-center mb-8', key: 'controls' }, [
+                    React.createElement('select', {
+                        value: language,
+                        onChange: (e) => setLanguage(e.target.value),
+                        className: 'glass px-4 py-2 rounded-xl text-lg font-medium bg-white/70 focus:ring-2 focus:ring-sage flex-1'
+                    }, [
+                        React.createElement('option', { value: 'EN', key: 'en' }, '🇺🇸 English'),
+                        React.createElement('option', { value: 'IT', key: 'it' }, '🇮🇹 Italiano')
+                    ]),
+                    
+                    React.createElement('select', {
+                        value: category,
+                        onChange: (e) => setCategory(e.target.value),
+                        className: 'glass px-4 py-2 rounded-xl text-lg font-medium bg-white/70 focus:ring-2 focus:ring-sage flex-1'
+                    }, [
+                        React.createElement('option', { value: 'Models', key: 'models' }, '👩‍🦰 Models'),
+                        React.createElement('option', { value: 'Dogs', key: 'dogs' }, '🐶 Dogs')
+                    ])
+                ]),
+                
+                React.createElement('div', {
+                    className: 'grid grid-cols-1 md:grid-cols-2 gap-4',
+                    key: 'commands'
+                }, directorCommands[language][category].map((command, index) =>
+                    React.createElement('div', {
+                        key: index,
+                        className: 'glass p-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer script-copy hover:bg-blue-50/50 flex items-center space-x-3 text-lg font-medium',
+                        onClick: () => {
+                            navigator.clipboard.writeText(command);
+                        }
+                    }, [
+                        React.createElement('div', {
+                            className: 'w-8 h-8 bg-gradient-to-r from-blue-400 to-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-sm',
+                            key: 'num'
+                        }, index + 1),
+                        
+                        React.createElement('span', { key: 'text' }, command)
+                    ])
+                ))
+            ]);
+        };
+
+        // Main App Component
+        const App = () => {
+            const [activeTab, setActiveTab] = useState('crm');
+
+            const renderTabContent = () => {
+                switch (activeTab) {
+                    case 'crm':
+                        return React.createElement(CRM, { key: 'crm' });
+                    case 'scripts':
+                        return React.createElement(ScriptsModule, { key: 'scripts' });
+                    case 'objections':
+                        return React.createElement(ObjectionBuster, { key: 'objections' });
+                    case 'director':
+                        return React.createElement(OnSetDirector, { key: 'director' });
+                    default:
+                        return React.createElement(CRM, { key: 'default' });
+                }
+            };
+
+            return React.createElement('div', { className: 'min-h-screen bg-gradient-to-b from-[#FAF9F6] to-[#F0EFEB]' }, [
+                React.createElement('div', {
+                    className: 'sticky top-0 z-40 glass backdrop-blur-xl border-b border-slate-100/50 pt-4 pb-4 px-6',
+                    key: 'navbar'
+                }, [
+                    React.createElement('div', {
+                        className: 'flex space-x-3 overflow-x-auto pb-1 -mb-1',
+                        style: { scrollbarWidth: 'none', msOverflowStyle: 'none' },
+                        key: 'tabs'
+                    }, [
+                        ['crm', '👥 CRM', 'Lead Tracker'],
+                        ['scripts', '📧 Scripts', 'Sales Templates'],
+                        ['objections', '🛡️ Buster', 'Objection Handler'],
+                        ['director', '🎬 Director', 'On-Set Commands']
+                    ].map(([tabKey, icon, label]) =>
+                        React.createElement('button', {
+                            key: tabKey,
+                            onClick: () => setActiveTab(tabKey),
+                            className: `flex items-center space-x-2 px-4 py-3 rounded-2xl font-medium transition-all duration-200 shadow-sm ${
+                                activeTab === tabKey
+                                    ? 'bg-gradient-to-r from-sage to-emerald-500 text-white shadow-lg shadow-emerald-200/50'
+                                    : 'glass hover:bg-white/70 text-slate-700 hover:shadow-md hover:-translate-y-0.5'
+                            }`
+                        }, [
+                            React.createElement('span', { className: 'text-xl', key: 'icon' }, icon),
+                            React.createElement('span', {
+                                className: `${activeTab === tabKey ? 'font-semibold' : 'font-medium'} whitespace-nowrap`,
+                                key: 'label'
+                            }, label)
+                        ])
+                    ))
+                ]),
+                
+                React.createElement('div', { className: 'pb-20', key: 'content' }, renderTabContent())
+            ]);
+        };
+
+        // PWA Install Prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        // Mount React App
+        window.onload = () => {
+            const container = document.getElementById('root');
+            const root = ReactDOM.createRoot(container);
+            root.render(React.createElement(App, null));
+        };
+    </script>
+</body>
+</html>
