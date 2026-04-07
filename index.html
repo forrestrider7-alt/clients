@@ -1,975 +1,577 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Sales & Flow Pro - Professional Photographer PWA</title>
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Cormorant Garamond & DM Sans -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- React 18 UMD -->
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="data:application/manifest+json,{
-        'name': 'Sales & Flow Pro',
-        'short_name': 'SalesFlowPro',
-        'description': 'Professional Photographer Sales & Workflow PWA',
-        'start_url': '/',
-        'display': 'standalone',
-        'background_color': '#FAF9F6',
-        'theme_color': '#8FA68E',
-        'icons': [{
-            'src': 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiM4RkE2OEUiLz4KPHRleHQgeD0iOTYiIHk9IjExMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkNvcm1vcmFudCBHYXJhbW9uZCIgZm9udC1zaXplPSI0OCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI0ZBRjlGNiI+UyZGU7PC90ZXh0Pgo8L3N2Zz4K',
-            'sizes': '192x192',
-            'type': 'image/svg+xml'
-        }]
-    }">
-    
-    <meta name="theme-color" content="#8FA68E">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Sales & Flow Pro">
-    
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
-        
-        * {
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(135deg, #FAF9F6 0%, #F0EFEB 100%);
-            color: #2C2C2C;
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            overscroll-behavior: none;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        
-        .title-font {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 400;
-        }
-        
-        .glass {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(143, 166, 142, 0.2);
-            box-shadow: 0 8px 32px rgba(44, 44, 44, 0.08);
-        }
-        
-        .shadow-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .shadow-hover:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 16px 48px rgba(44, 44, 44, 0.12);
-        }
-        
-        .status-badge {
-            font-size: 0.75rem;
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        
-        .status-lead { background: linear-gradient(135deg, #FEF3C7, #FDE68A); color: #92400E; }
-        .status-inquiry { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); color: #1E40AF; }
-        .status-booked { background: linear-gradient(135deg, #D1FAE5, #A7F3D0); color: #065F46; }
-        .status-paid { background: linear-gradient(135deg, #F3E8FF, #E9D5FF); color: #7C3AED; }
-        
-        @media (max-width: 480px) {
-            .container {
-                padding: env(safe-area-inset-left) env(safe-area-inset-right);
-                padding-top: env(safe-area-inset-top);
-                padding-bottom: env(safe-area-inset-bottom);
-            }
-        }
-        
-        .fade-in {
-            animation: fadeIn 0.6s ease-out;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .script-copy {
-            user-select: all;
-            cursor: pointer;
-        }
-        
-        .script-copy:hover {
-            background: rgba(143, 166, 142, 0.1);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4F4F2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Packages</title>
+<style>
+:root {
+  --bg: #F4F4F2;
+  --surf: #FFFFFF;
+  --surf2: #EFEFED;
+  --t1: #0D0D0D;
+  --t2: #696969;
+  --t3: #B0B0B0;
+  --acc: #0D0D0D;
+  --acc-i: #FFFFFF;
+  --ok: #22C55E;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+  color: var(--t1); -webkit-font-smoothing: antialiased;
+  display: flex; flex-direction: column;
+}
+
+/* ─── HEADER ─────────────────────────── */
+header {
+  flex-shrink: 0;
+  padding: calc(var(--safe-t) + 18px) 22px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--t1);
+}
+.lang-pills { display: flex; gap: 6px; }
+.lp {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  padding: 5px 11px; border-radius: 20px; border: none; cursor: pointer;
+  background: var(--surf2); color: var(--t3); transition: all 0.2s;
+  font-family: inherit;
+}
+.lp.on { background: var(--acc); color: var(--acc-i); }
+
+/* ─── SWIPE VIEWPORT ─────────────────── */
+.viewport {
+  flex: 1; overflow: hidden; position: relative;
+  touch-action: pan-y;
+}
+.track {
+  display: flex; height: 100%;
+  transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+.lang-panel {
+  min-width: 100%; height: 100%;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 4px 16px calc(var(--safe-b) + 90px);
+}
+
+/* ─── DOTS ────────────────────────────── */
+.dots {
+  flex-shrink: 0;
+  display: flex; justify-content: center; gap: 7px;
+  padding: 10px 0 8px;
+}
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--surf2); transition: all 0.25s;
+}
+.dot.on { background: var(--acc); width: 18px; border-radius: 3px; }
+
+/* ─── COPY ALL ────────────────────────── */
+.copy-all-bar {
+  flex-shrink: 0;
+  padding: 10px 16px calc(var(--safe-b) + 12px);
+  background: rgba(244,244,242,0.95);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+.btn-copy-all {
+  width: 100%; padding: 14px; border-radius: 14px;
+  background: var(--acc); color: var(--acc-i);
+  border: none; font-family: inherit; font-size: 14px; font-weight: 700;
+  letter-spacing: 0.02em; cursor: pointer; display: flex;
+  align-items: center; justify-content: center; gap: 8px;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.btn-copy-all:active { opacity: 0.8; transform: scale(0.98); }
+
+/* ─── PACKAGE CARD ───────────────────── */
+.pkg {
+  background: var(--surf); border-radius: 20px;
+  padding: 22px 20px; margin-bottom: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 0 0 1px rgba(0,0,0,0.04);
+  position: relative;
+}
+.pkg.feat {
+  background: var(--acc); color: var(--acc-i);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+}
+.pkg-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.pkg-tier {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; opacity: 0.4; margin-bottom: 3px;
+}
+.pkg-name {
+  font-size: 26px; font-weight: 800; letter-spacing: -0.025em;
+  line-height: 1; margin-bottom: 2px;
+}
+.pkg-slogan {
+  font-size: 13px; opacity: 0.5; margin-bottom: 16px; line-height: 1.4;
+}
+
+/* editable fields */
+.ef-group { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.ef {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(0,0,0,0.05); border-radius: 8px;
+  padding: 5px 10px; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: background 0.15s;
+}
+.pkg.feat .ef { background: rgba(255,255,255,0.1); }
+.ef:active { background: rgba(0,0,0,0.1); }
+.ef-icon { opacity: 0.4; font-size: 11px; }
+.ef input {
+  background: none; border: none; outline: none;
+  font-family: inherit; font-size: 12px; font-weight: 600;
+  color: inherit; width: var(--iw, 50px); min-width: 20px; max-width: 120px;
+  cursor: text;
+}
+.pkg-price {
+  font-size: 28px; font-weight: 800; letter-spacing: -0.03em;
+  display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+}
+.price-input {
+  background: none; border: none; outline: none;
+  font-family: inherit; font-size: 28px; font-weight: 800;
+  letter-spacing: -0.03em; color: inherit;
+  width: 130px; min-width: 60px;
+}
+.pkg-pnote { font-size: 11px; opacity: 0.35; margin-bottom: 16px; }
+
+.pkg-divider {
+  height: 1px; background: rgba(0,0,0,0.06); margin-bottom: 12px;
+}
+.pkg.feat .pkg-divider { background: rgba(255,255,255,0.1); }
+
+.pkg-features { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.pkg-features li {
+  font-size: 13px; opacity: 0.65; display: flex; gap: 8px; line-height: 1.4;
+}
+.pkg-features li::before { content: '—'; opacity: 0.4; flex-shrink: 0; }
+
+/* copy btn per card */
+.btn-copy {
+  margin-top: 16px; width: 100%; padding: 11px;
+  border-radius: 10px; border: 1px solid rgba(0,0,0,0.1);
+  background: transparent; font-family: inherit; font-size: 12px;
+  font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--t2); cursor: pointer; display: flex;
+  align-items: center; justify-content: center; gap: 6px;
+  transition: all 0.15s;
+}
+.pkg.feat .btn-copy {
+  border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.7);
+}
+.btn-copy:active { background: rgba(0,0,0,0.05); }
+.pkg.feat .btn-copy:active { background: rgba(255,255,255,0.1); }
+.btn-copy.copied { color: var(--ok); border-color: var(--ok); }
+.pkg.feat .btn-copy.copied { color: var(--ok); border-color: var(--ok); }
+
+.btn-copy-all.copied { background: #16A34A; }
+
+/* edit hint */
+.edit-hint {
+  text-align: center; font-size: 11px; color: var(--t3);
+  margin-bottom: 14px; letter-spacing: 0.02em;
+}
+
+/* toast */
+.toast {
+  position: fixed; bottom: calc(var(--safe-b) + 100px); left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--t1); color: var(--acc-i);
+  font-size: 13px; font-weight: 600; padding: 10px 20px;
+  border-radius: 20px; opacity: 0; transition: all 0.25s;
+  pointer-events: none; white-space: nowrap; z-index: 999;
+}
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
 </head>
-<body class="max-w-md mx-auto min-h-screen">
-    <div id="root"></div>
-    
-    <script>
-        // Service Worker Registration for PWA
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('data:text/javascript;base64,dmFyIGNhY2hlTmFtZT0nU2FsZXNGbG93UHJvJzsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZXZlbnQgPT4geyAKICBldmVudC53YWl0VW50aWwoKSAudGhlbigwKSAudGhlbihyZWdpc3Rlcik7IAogIGV2ZW50LndhaXRVbnRpbCgpLnRoZW4oKCkgPT4gZXZlbnQuc291cmNlU2tpcCgpLmNsaW1lKCgpKSk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2ZldGNoJywgZXZlbnQgPT4gewogIGV2ZW50LnJlc3BvbmRXaXRoKGV2ZW50LnJlcXVlc3QudXJsLnN0YXJ0c1dpdGgoJy8nKSB8fCBldmVudC5yZXNwb25kV2l0aChmZXRjaChldmVudC5yZXF1ZXN0KSkpOwp9KTs=');
-            });
-        }
-
-        // React Application
-        const { useState, useEffect, useCallback } = React;
-
-        // Custom Hook for LocalStorage
-        const useLocalStorage = (key, initialValue) => {
-            const [storedValue, setStoredValue] = useState(() => {
-                try {
-                    const item = window.localStorage.getItem(key);
-                    return item ? JSON.parse(item) : initialValue;
-                } catch (error) {
-                    return initialValue;
-                }
-            });
-
-            const setValue = useCallback((value) => {
-                try {
-                    setStoredValue(value);
-                    window.localStorage.setItem(key, JSON.stringify(value));
-                } catch (error) {
-                    console.error('LocalStorage error:', error);
-                }
-            }, [key]);
-
-            return [storedValue, setValue];
-        };
-
-        // Status Component
-        const StatusBadge = ({ status }) => {
-            const statusClasses = {
-                'Lead': 'status-lead',
-                'Inquiry': 'status-inquiry',
-                'Booked': 'status-booked',
-                'Paid': 'status-paid'
-            };
-
-            return React.createElement('span', {
-                className: `status-badge ${statusClasses[status] || 'status-lead'} px-3 py-1 text-xs font-semibold tracking-wide`
-            }, status);
-        };
-
-        // Lead Form Component
-        const LeadForm = ({ onAddLead, editingLead, onEditLead }) => {
-            const [name, setName] = useState(editingLead ? editingLead.name : '');
-            const [niche, setNiche] = useState(editingLead ? editingLead.niche : '');
-            const [status, setStatus] = useState(editingLead ? editingLead.status : 'Lead');
-
-            const handleSubmit = (e) => {
-                e.preventDefault();
-                if (name.trim() && niche.trim()) {
-                    const lead = { id: editingLead ? editingLead.id : Date.now(), name: name.trim(), niche: niche.trim(), status };
-                    if (editingLead) {
-                        onEditLead(lead);
-                    } else {
-                        onAddLead(lead);
-                    }
-                    setName('');
-                    setNiche('');
-                    setStatus('Lead');
-                }
-            };
-
-            return React.createElement('form', {
-                onSubmit: handleSubmit,
-                className: 'glass p-6 rounded-2xl shadow-hover mb-6 fade-in'
-            }, [
-                React.createElement('h3', {
-                    className: 'title-font text-2xl font-medium text-slate-800 mb-6 text-center',
-                    key: 'title'
-                }, editingLead ? 'Edit Lead' : 'New Lead'),
-                
-                React.createElement('div', { className: 'space-y-4', key: 'inputs' }, [
-                    React.createElement('input', {
-                        type: 'text',
-                        placeholder: 'Client Name',
-                        value: name,
-                        onChange: (e) => setName(e.target.value),
-                        className: 'w-full p-4 bg-white/70 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sage focus:border-transparent focus:outline-none text-lg placeholder-slate-400 transition-all duration-200',
-                        required: true,
-                        key: 'name'
-                    }),
-                    
-                    React.createElement('input', {
-                        type: 'text',
-                        placeholder: 'Niche (Fashion, Influencer, Pet, etc.)',
-                        value: niche,
-                        onChange: (e) => setNiche(e.target.value),
-                        className: 'w-full p-4 bg-white/70 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sage focus:border-transparent focus:outline-none text-lg placeholder-slate-400 transition-all duration-200',
-                        required: true,
-                        key: 'niche'
-                    }),
-                    
-                    React.createElement('select', {
-                        value: status,
-                        onChange: (e) => setStatus(e.target.value),
-                        className: 'w-full p-4 bg-white/70 border border-slate-200 rounded-xl focus:ring-2 focus:ring-sage focus:border-transparent focus:outline-none text-lg appearance-none bg-no-repeat bg-right',
-                        style: { backgroundImage: "url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE5IDcgTDExIDE1IEw3IDcgWiIgZmlsbD0iIzhGQTY4RSIvPgo8L3N2Zz4K')" },
-                        key: 'status'
-                    }, [
-                        React.createElement('option', { value: 'Lead', key: 'lead' }, 'Lead'),
-                        React.createElement('option', { value: 'Inquiry', key: 'inquiry' }, 'Inquiry'),
-                        React.createElement('option', { value: 'Booked', key: 'booked' }, 'Booked'),
-                        React.createElement('option', { value: 'Paid', key: 'paid' }, 'Paid')
-                    ])
-                ]),
-                
-                React.createElement('button', {
-                    type: 'submit',
-                    className: 'w-full mt-6 bg-gradient-to-r from-sage to-emerald-500 hover:from-emerald-500 hover:to-sage text-white font-semibold py-4 px-8 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 text-lg',
-                    key: 'submit'
-                }, editingLead ? 'Update Lead' : 'Add Lead')
-            ]);
-        };
-
-        // Single Lead Component
-        const LeadItem = ({ lead, onEdit, onDelete, onStatusChange }) => {
-            const [showActions, setShowActions] = useState(false);
-
-            return React.createElement('div', {
-                className: 'glass p-6 rounded-2xl shadow-hover mb-4 relative group fade-in',
-                onMouseEnter: () => setShowActions(true),
-                onMouseLeave: () => setShowActions(false)
-            }, [
-                React.createElement('div', { className: 'flex items-start justify-between mb-4', key: 'header' }, [
-                    React.createElement('div', { className: 'flex-1 min-w-0', key: 'info' }, [
-                        React.createElement('h4', {
-                            className: 'title-font text-xl font-medium text-slate-800 truncate',
-                            key: 'name'
-                        }, lead.name),
-                        
-                        React.createElement('p', {
-                            className: 'text-slate-600 mt-1 text-lg',
-                            key: 'niche'
-                        }, lead.niche)
-                    ]),
-                    
-                    React.createElement(StatusBadge, { status: lead.status, key: 'status' })
-                ]),
-                
-                showActions && React.createElement('div', {
-                    className: 'absolute top-4 right-4 flex space-x-2 opacity-0 group-hover:opacity-100 transition-all duration-200',
-                    key: 'actions'
-                }, [
-                    React.createElement('button', {
-                        onClick: () => onEdit(lead),
-                        className: 'w-10 h-10 bg-blue-100 hover:bg-blue-200 text-blue-600 rounded-xl flex items-center justify-center text-sm font-medium transition-all duration-200 shadow-sm hover:shadow-md',
-                        key: 'edit',
-                        title: 'Edit'
-                    }, React.createElement('svg', {
-                        className: 'w-5 h-5',
-                        fill: 'none',
-                        stroke: 'currentColor',
-                        viewBox: '0 0 24 24'
-                    }, React.createElement('path', {
-                        strokeLinecap: 'round',
-                        strokeLinejoin: 'round',
-                        strokeWidth: 2,
-                        d: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z'
-                    }))),
-                    
-                    React.createElement('button', {
-                        onClick: () => onDelete(lead.id),
-                        className: 'w-10 h-10 bg-red-100 hover:bg-red-200 text-red-600 rounded-xl flex items-center justify-center text-sm font-medium transition-all duration-200 shadow-sm hover:shadow-md',
-                        key: 'delete',
-                        title: 'Delete'
-                    }, React.createElement('svg', {
-                        className: 'w-5 h-5',
-                        fill: 'none',
-                        stroke: 'currentColor',
-                        viewBox: '0 0 24 24'
-                    }, React.createElement('path', {
-                        strokeLinecap: 'round',
-                        strokeLinejoin: 'round',
-                        strokeWidth: 2,
-                        d: 'M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16'
-                    })))
-                ])
-            ]);
-        };
-
-        // CRM Component
-        const CRM = () => {
-            const [leads, setLeads] = useLocalStorage('salesflow-leads', []);
-            const [editingLead, setEditingLead] = useState(null);
-            const [showForm, setShowForm] = useState(false);
-
-            const addLead = (lead) => {
-                setLeads([...leads, lead]);
-                setShowForm(false);
-            };
-
-            const editLead = (updatedLead) => {
-                setLeads(leads.map(lead => lead.id === updatedLead.id ? updatedLead : lead));
-                setEditingLead(null);
-            };
-
-            const deleteLead = (id) => {
-                setLeads(leads.filter(lead => lead.id !== id));
-            };
-
-            const updateStatus = (id, newStatus) => {
-                setLeads(leads.map(lead => 
-                    lead.id === id ? { ...lead, status: newStatus } : lead
-                ));
-            };
-
-            return React.createElement('div', { className: 'container px-6 py-8 max-w-md mx-auto', key: 'crm' }, [
-                React.createElement('div', { className: 'text-center mb-12', key: 'header' }, [
-                                        React.createElement('h1', {
-                        className: 'title-font text-4xl md:text-5xl font-light text-slate-800 mb-4 leading-tight',
-                        key: 'title'
-                    }, 'Sales & Flow'),
-                    
-                    React.createElement('p', {
-                        className: 'text-xl text-slate-600 font-medium',
-                        key: 'subtitle'
-                    }, 'Pro Photographer Workflow')
-                ]),
-                
-                !showForm && !editingLead && React.createElement('div', {
-                    className: 'text-center mb-8',
-                    key: 'add-button-container'
-                }, React.createElement('button', {
-                    onClick: () => setShowForm(true),
-                    className: 'w-full bg-gradient-to-r from-sage to-emerald-500 hover:from-emerald-500 hover:to-sage text-white font-semibold py-5 px-8 rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300 text-lg shadow-hover',
-                    key: 'add-lead-btn'
-                }, '+ New Lead')),
-                
-                (showForm || editingLead) && React.createElement(LeadForm, {
-                    onAddLead: addLead,
-                    editingLead: editingLead,
-                    onEditLead: editLead,
-                    key: 'lead-form'
-                }, null),
-                
-                React.createElement('div', { className: 'space-y-4 mb-12', key: 'leads-list' }, 
-                    leads.map(lead => 
-                        React.createElement(LeadItem, {
-                            lead: lead,
-                            onEdit: setEditingLead,
-                            onDelete: deleteLead,
-                            key: lead.id
-                        }, null)
-                    )
-                ),
-                
-                leads.length > 0 && React.createElement('div', {
-                    className: 'text-center space-y-2',
-                    key: 'stats'
-                }, [
-                    React.createElement('p', {
-                        className: 'text-2xl font-semibold text-slate-800 title-font',
-                        key: 'count'
-                    }, `${leads.length} ${leads.length === 1 ? 'Lead' : 'Leads'}`),
-                    
-                    React.createElement('div', {
-                        className: 'flex justify-center space-x-4 text-sm text-slate-500',
-                        key: 'status-count'
-                    }, [
-                        React.createElement('span', { key: 'paid' }, `💰 Paid: ${leads.filter(l => l.status === 'Paid').length}`),
-                        React.createElement('span', { key: 'booked' }, `📅 Booked: ${leads.filter(l => l.status === 'Booked').length}`)
-                    ])
-                ])
-            ]);
-        };
-
-        // Scripts Data
-        const scriptsData = {
-            EN: {
-                'Fashion Boutique': `Subject: Exclusive Collaboration Opportunity for [Boutique Name]
-    
-Hi [Owner's Name],
-    
-I'm [Your Name], a professional photographer specializing in luxury fashion storytelling. I noticed your stunning collections at [Boutique Name] and would love to create a limited collaboration.
-    
-What I propose:
-- 2-hour premium studio shoot with professional model
-- 25+ edited high-res images for your website/social
-- Behind-the-scenes content for your stories
-- Investment: €1,200 (includes model fee, studio, editing)
-    
-This collaboration will elevate your brand's visual identity and drive sales. Can we schedule a quick call this week?
-    
-Best regards,
-[Your Name]
-[Your Phone]
-[Your Website/IG]`,
-                
-                'Influencer': `Subject: Let's Create Viral Content Together
-    
-Hey [Influencer Name],
-    
-Loved your recent [specific post/content]! I'm a fashion photographer who works with top influencers to create scroll-stopping content.
-    
-My offer:
-- Professional studio shoot (1.5 hours)
-- 20+ edited images + 5 Reels-ready videos
-- Posing direction & styling consultation
-- €800 investment (includes everything)
-    
-Your aesthetic + my production = content that converts. DM me "SHOOT" if interested!
-    
-[Your Name]
-[Your IG Handle]`,
-                
-                'Pet Fashionista': `Subject: Luxury Pet Portrait Session for [Pet Name]
-    
-Hello [Owner's Name],
-    
-Your [Pet Name] is absolutely photogenic! I specialize in high-end pet fashion photography that makes Instagram-famous pups look like supermodels.
-    
-Package includes:
-- Private studio session with custom backdrop
-- Professional lighting & styling
-- 15+ edited images (digital + prints available)
-- €650 complete package
-    
-Let's capture [Pet Name]'s star quality! Available dates next week.
-    
-Woofs & regards,
-[Your Name]`
-            },
-            
-            IT: {
-                'Fashion Boutique': `Oggetto: Opportunità di Collaborazione Esclusiva per [Nome Boutique]
-
-Ciao [Nome Proprietario],
-
-Sono [Tuo Nome], fotografo professionista specializzato in storytelling di moda di lusso. Ho ammirato le vostre splendide collezioni da [Nome Boutique] e vorrei creare una collaborazione limitata.
-
-La mia proposta:
-- Shooting studio premium di 2 ore con modella professionista
-- 25+ immagini ad alta risoluzione editate per sito/social
-- Contenuti behind-the-scenes per le storie
-- Investimento: €1.200 (include modella, studio, editing)
-
-Questa collaborazione eleverà l'identità visiva del vostro brand. Possiamo fissare una chiamata questa settimana?
-
-Cordiali saluti,
-[Tuo Nome]`,
-                
-                'Influencer': `Oggetto: Creiamo Contenuti Virali Insieme
-
-Ciao [Nome Influencer],
-
-Adoro il tuo recente [post/contenuto specifico]! Sono un fotografo di moda che lavora con i migliori influencer per creare contenuti mozzafiato.
-
-La mia offerta:
-- Shooting studio professionale (1,5 ore)
-- 20+ immagini editate + 5 video pronti per Reels
-- Direzione posing e consulenza styling
-- €800 investimento (tutto incluso)
-
-Il tuo stile + la mia produzione = contenuti che convertono. Scrivimi "SHOOT" se interessata!
-
-[Tuo Nome]`,
-                
-                'Pet Fashionista': `Oggetto: Sessione Ritratto Pet di Lusso per [Nome Pet]
-
-Ciao [Nome Proprietario],
-
-Il tuo [Nome Pet] è fotogenico! Specializzato in fotografia pet fashion di alto livello che trasforma i cagnolini in supermodelle Instagram.
-
-Pacchetto include:
-- Sessione studio privata con backdrop custom
-- Illuminazione professionale e styling
-- 15+ immagini editate (digitali + stampe disponibili)
-- €650 pacchetto completo
-
-Catturiamo il talento da star di [Nome Pet]! Date disponibili prossima settimana.
-
-Bau & saluti,
-[Tuo Nome]`
-            },
-            
-            RU: {
-                'Fashion Boutique': `Тема: Эксклюзивное предложение по сотрудничеству для [Название бутика]
-
-Здравствуйте, [Имя владельца],
-
-Я [Ваше имя], профессиональный фотограф, специализирующийся на luxury fashion. Увидел ваши потрясающие коллекции в [Название бутика] и хотел бы предложить лимитированное сотрудничество.
-
-Мое предложение:
-- 2-часовая премиум съемка в студии с профессиональной моделью
-- 25+ отредактированных фото высокого разрешения
-- Behind-the-scenes контент для сторис
-- Инвестиция: €1200 (модель, студия, ретушь включены)
-
-Это сотрудничество выведет визуальную идентичность вашего бренда на новый уровень. Можем созвониться на этой неделе?
-
-С уважением,
-[Ваше имя]`,
-                
-                'Influencer': `Тема: Создаем вирусный контент вместе
-
-Привет, [Имя инфлюенсера],
-
-Обожаю твой последний [пост/контент]! Я fashion-фотограф, работаю с топ-инфлюенсерами, создавая контент, который останавливает скроллинг.
-
-Предлагаю:
-- Профессиональная студийная съемка (1,5 часа)
-- 20+ отредактированных фото + 5 видео для Reels
-- Работа с позами и стайлинг-консультация
-- €800 (все включено)
-
-Твой стиль + моя постановка = контент, который продает. Пиши "SHOOT", если интересно!`,
-                
-                'Pet Fashionista': `Тема: Люксовый портрет для [Имя питомца]
-
-Здравствуйте, [Имя владельца],
-
-Ваш [Имя питомца] просто создан для камеры! Специализируюсь на高端 pet fashion фото, делаю из собак Instagram-супермоделей.
-
-В пакет входит:
-- Приватная студийная сессия с кастомным бэкграундом
-- Профессиональный свет и стайлинг
-- 15+ отредактированных фото
-- €650 полный пакет
-
-Запечатлим звездность вашего [Имя питомца]! Свободные даты на следующей неделе.
-
-С уважением,
-[Ваше имя]`
-            }
-        };
-
-        // Script Component
-        const ScriptItem = ({ scriptKey, scriptText, onCopy }) => {
-            return React.createElement('div', {
-                className: 'glass p-6 rounded-2xl shadow-hover mb-6 cursor-pointer script-copy hover:bg-green-50/50 transition-all duration-200',
-                onClick: () => {
-                    navigator.clipboard.writeText(scriptText);
-                    onCopy(scriptKey);
-                }
-            }, [
-                React.createElement('div', { className: 'flex items-center justify-between mb-4', key: 'header' }, [
-                    React.createElement('h4', {
-                        className: 'title-font text-xl font-medium text-slate-800',
-                        key: 'title'
-                    }, scriptKey),
-                    
-                    React.createElement('div', {
-                        className: 'flex items-center space-x-2 text-emerald-600',
-                        key: 'copy'
-                    }, [
-                        React.createElement('svg', {
-                            className: 'w-5 h-5',
-                            fill: 'currentColor',
-                            viewBox: '0 0 20 20'
-                        }, React.createElement('path', {
-                            d: 'M8 2a1 1 0 000 2h2a1 1 0 100-2H8zM11 7H9a1 1 0 100 2h2a1 1 0 100-2zM8 12a1 1 0 100 2h2a1 1 0 100-2H8z'
-                        })),
-                        
-                        React.createElement('span', {
-                            className: 'text-sm font-medium',
-                            key: 'text'
-                        }, 'Copy')
-                    ])
-                ]),
-                
-                React.createElement('div', {
-                    className: 'script-preview bg-white/50 p-4 rounded-xl text-sm leading-relaxed max-h-48 overflow-y-auto text-slate-700',
-                    key: 'preview'
-                }, scriptText.slice(0, 300) + (scriptText.length > 300 ? '...' : ''))
-            ]);
-        };
-
-        // Scripts Module Component
-        const ScriptsModule = () => {
-            const [language, setLanguage] = useState('EN');
-            const [copiedScript, setCopiedScript] = useState(null);
-            const [showCopied, setShowCopied] = useState(false);
-
-            const handleCopy = (scriptKey) => {
-                setCopiedScript(scriptKey);
-                setShowCopied(true);
-                setTimeout(() => setShowCopied(false), 2000);
-            };
-
-            return React.createElement('div', { className: 'p-6', key: 'scripts' }, [
-                React.createElement('div', { className: 'text-center mb-8', key: 'header' }, [
-                    React.createElement('h2', {
-                        className: 'title-font text-3xl font-light text-slate-800 mb-2',
-                        key: 'title'
-                    }, 'Sales Scripts'),
-                    
-                    React.createElement('div', { className: 'flex justify-center mb-6', key: 'lang-selector' }, [
-                        React.createElement('select', {
-                            value: language,
-                            onChange: (e) => setLanguage(e.target.value),
-                            className: 'glass px-4 py-2 rounded-xl text-lg font-medium bg-white/70 focus:ring-2 focus:ring-sage focus:outline-none appearance-none',
-                            style: { backgroundImage: "url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTE5IDcgTDExIDE1IEw3IDcgWiIgZmlsbD0iIzgwRjhBRiIvPgo8L3N2Zz4K')" }
-                        }, [
-                            React.createElement('option', { value: 'EN', key: 'en' }, '🇺🇸 English'),
-                            React.createElement('option', { value: 'IT', key: 'it' }, '🇮🇹 Italiano'),
-                            React.createElement('option', { value: 'RU', key: 'ru' }, '🇷🇺 Русский')
-                        ])
-                    ])
-                ]),
-                
-                scriptsData[language] && Object.entries(scriptsData[language]).map(([key, text]) => 
-                    React.createElement(ScriptItem, {
-                        scriptKey: key,
-                        scriptText: text,
-                        onCopy: handleCopy,
-                        key: key
-                    }, null)
-                ),
-                
-                showCopied && React.createElement('div', {
-                    className: 'fixed top-4 right-4 glass px-6 py-4 rounded-2xl shadow-2xl text-emerald-700 font-semibold flex items-center space-x-2 z-50 animate-pulse',
-                    key: 'copied-toast'
-                }, [
-                    React.createElement('svg', {
-                        className: 'w-5 h-5',
-                        fill: 'currentColor',
-                        viewBox: '0 0 20 20'
-                    }, React.createElement('path', {
-                        fillRule: 'evenodd',
-                        d: 'M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z',
-                        clipRule: 'evenodd'
-                    })),
-                    React.createElement('span', { key: 'text' }, `Copied: ${copiedScript}`)
-                ])
-            ]);
-        };
-
-        // Objection Responses
-        const objectionResponses = {
-            EN: {
-                'Too Expensive': `I understand budget is important. Let me show you the value:
-                
-✅ 25+ professionally edited high-res images (worth €2,500+)
-✅ Studio, lighting, model coordination included
-✅ Content that drives sales/bookings for 12+ months
-✅ My clients see 3-5x ROI within first month
-
-This is an investment in your brand's growth, not an expense. Which package feels right for your goals?`,
-                
-                'I want RAWs': `I provide RAW files + fully edited finals (industry standard).
-                
-RAW files give you:
-- Full creative control
-- Backup for future edits
-- Commercial licensing rights
-
-My signature editing adds:
-- Color correction & skin retouching
-- Perfect lighting balance
-- Luxury fashion aesthetic
-
-Both included in every package.`,
-                
-                'I need to think': `Completely understand. Most of my best clients needed time to decide.
-                
-Quick question: What's the ONE main reason holding you back?
-- Budget?
-- Timing? 
-- Creative vision?
-
-I'll send you my portfolio + 3 custom moodboards for your brand by tomorrow morning. Sound good?`
-            },
-            
-            IT: {
-                'Too Expensive': `Capisco che il budget è importante. Vediamo il valore:
-                
-✅ 25+ immagini professionali editate (valore €2.500+)
-✅ Studio, luci, coordinamento modella incluso
-✅ Contenuti che generano vendite per 12+ mesi
-✅ ROI 3-5x nel primo mese
-
-È un investimento nella crescita del brand. Quale pacchetto è giusto per i tuoi obiettivi?`,
-                
-                'I want RAWs': `Fornisco file RAW + finali editati completamente (standard industriale).
-                
-I RAW ti danno:
-- Controllo creativo totale
-- Backup per editing futuri
-- Diritti commerciali completi
-
-La mia editing signature aggiunge:
-- Correzione colore e ritocco pelle
-- Bilanciamento luci perfetto
-- Estetica luxury fashion
-
-Entrambi inclusi in ogni pacchetto.`,
-                
-                'I need to think': `Perfetto. I miei migliori clienti hanno avuto bisogno di tempo.
-                
-Domanda veloce: Qual è il PRINCIPALE motivo che ti frena?
-- Budget?
-- Timing?
-- Visione creativa?
-
-Ti mando portfolio + 3 moodboard personalizzati entro domani mattina. Va bene?`
-            }
-        };
-
-        // Objection Buster Component
-        const ObjectionBuster = () => {
-            const [language, setLanguage] = useState('EN');
-            const [selectedObjection, setSelectedObjection] = useState(null);
-
-            return React.createElement('div', { className: 'p-6', key: 'objections' }, [
-                React.createElement('h2', {
-                    className: 'title-font text-3xl font-light text-slate-800 text-center mb-8',
-                    key: 'title'
-                }, 'Objection Buster'),
-                
-                React.createElement('div', { className: 'flex justify-center mb-8', key: 'lang' }, [
-                    React.createElement('select', {
-                        value: language,
-                        onChange: (e) => setLanguage(e.target.value),
-                        className: 'glass px-4 py-2 rounded-xl text-lg font-medium bg-white/70 focus:ring-2 focus:ring-sage'
-                    }, [
-                        React.createElement('option', { value: 'EN', key: 'en' }, '🇺🇸 English'),
-                        React.createElement('option', { value: 'IT', key: 'it' }, '🇮🇹 Italiano')
-                    ])
-                ]),
-                
-                React.createElement('div', { className: 'grid gap-4 mb-8', key: 'buttons' }, 
-                    Object.keys(objectionResponses[language]).map(objection =>
-                        React.createElement('button', {
-                            key: objection,
-                            onClick: () => setSelectedObjection(objection),
-                            className: `glass p-6 rounded-2xl text-left shadow-hover hover:shadow-xl transition-all duration-200 ${selectedObjection === objection ? 'ring-2 ring-sage bg-green-50/50                            ' : ''}`
-                        }, objection)
-                    )
-                ),
-                
-                selectedObjection && React.createElement('div', {
-                    className: 'glass p-6 rounded-2xl shadow-xl max-h-96 overflow-y-auto script-copy',
-                    key: 'response',
-                    onClick: () => {
-                        navigator.clipboard.writeText(objectionResponses[language][selectedObjection]);
-                    }
-                }, [
-                    React.createElement('div', {
-                        className: 'flex items-center justify-between mb-4',
-                        key: 'header'
-                    }, [
-                        React.createElement('h4', {
-                            className: 'title-font text-xl font-semibold text-slate-800',
-                            key: 'title'
-                        }, `Response to: "${selectedObjection}"`),
-                        
-                        React.createElement('div', {
-                            className: 'flex items-center space-x-2 text-emerald-600 cursor-pointer',
-                            key: 'copy'
-                        }, [
-                            React.createElement('svg', { className: 'w-5 h-5', fill: 'currentColor', viewBox: '0 0 20 20' }, 
-                                React.createElement('path', { d: 'M8 2a1 1 0 000 2h2a1 1 0 100-2H8zM11 7H9a1 1 0 100 2h2a1 1 0 100-2zM8 12a1 1 0 100 2h2a1 1 0 100-2H8z' })
-                            ),
-                            React.createElement('span', { key: 'text', className: 'font-medium' }, 'Copy Response')
-                        ])
-                    ]),
-                    
-                    React.createElement('div', {
-                        className: 'text-slate-700 leading-relaxed text-sm',
-                        key: 'content'
-                    }, objectionResponses[language][selectedObjection])
-                ])
-            ]);
-        };
-
-        // On-Set Director Commands
-        const directorCommands = {
-            EN: {
-                Models: [
-                    'Chin down, eyes up - give me that mysterious gaze',
-                    'Shoulders back, breathe into your collarbone',
-                    'Extend your neck like a swan, soft hands',
-                    'Pop that hip, elongate the other leg',
-                    'Cross arms at wrists, tilt head 15° left',
-                    'Hand on hip, opposite shoulder forward',
-                    'Look over shoulder, hair fall naturally',
-                    'S-shape spine, weight on back foot',
-                    'Both hands in hair, relaxed face',
-                    'Walk towards me, stop on 3-2-1'
-                ],
-                Dogs: [
-                    'SIT - perfect! Hold that ear perk',
-                    'Treat up high, eyes to camera',
-                    'Paw up, good boy/girl!',
-                    'Head tilt - YES! Freeze there',
-                    'Look left, then snap to camera',
-                    'Down on belly, chin on paws',
-                    'Jump straight up - 3-2-1!',
-                    'Shake paw, smile for camera',
-                    'Roll over, stay on back',
-                    'Run to mark, sit pretty!'
-                ]
-            },
-            IT: {
-                Models: [
-                    'Mento giù, occhi su - quelo sguardo misterioso',
-                    'Spalle indietro, respiro nel colletto',
-                    'Collo da cigno, mani morbide',
-                    'Fianchi fuori, gamba allungata',
-                    'Braccia incrociate ai polsi, testa 15° sinistra',
-                    'Mano su fianchi, spalla opposta avanti',
-                    'Sguardo oltre spalla, capelli naturali',
-                    'S-spina dorsale, peso su piede posteriore',
-                    'Entrambe mani nei capelli, viso rilassato',
-                    'Cammina verso di me, ferma su 3-2-1'
-                ],
-                Dogs: [
-                    'SEDUTO - perfetto! Mantieni orecchie dritte',
-                    'Pezzo alto, occhi in camera',
-                    'Zampa su, bravo!',
-                    'Testa inclinata - SÌ! Resta lì',
-                    'Guarda sinistra, poi scatta su camera',
-                    'Giù sulla pancia, muso sulle zampe',
-                    'Salta dritto su - 3-2-1!',
-                    'Stringi zampa, sorriso per camera',
-                    'Girati, resta sulla schiena',
-                    'Corri al segno, siediti bello!'
-                ]
-            }
-        };
-
-        // On-Set Director Component
-        const OnSetDirector = () => {
-            const [language, setLanguage] = useState('EN');
-            const [category, setCategory] = useState('Models');
-
-            return React.createElement('div', { className: 'p-6', key: 'director' }, [
-                React.createElement('h2', {
-                    className: 'title-font text-3xl font-light text-slate-800 text-center mb-8',
-                    key: 'title'
-                }, 'On-Set Director'),
-                
-                React.createElement('div', { className: 'flex flex-col sm:flex-row gap-4 justify-center mb-8', key: 'controls' }, [
-                    React.createElement('select', {
-                        value: language,
-                        onChange: (e) => setLanguage(e.target.value),
-                        className: 'glass px-4 py-2 rounded-xl text-lg font-medium bg-white/70 focus:ring-2 focus:ring-sage flex-1'
-                    }, [
-                        React.createElement('option', { value: 'EN', key: 'en' }, '🇺🇸 English'),
-                        React.createElement('option', { value: 'IT', key: 'it' }, '🇮🇹 Italiano')
-                    ]),
-                    
-                    React.createElement('select', {
-                        value: category,
-                        onChange: (e) => setCategory(e.target.value),
-                        className: 'glass px-4 py-2 rounded-xl text-lg font-medium bg-white/70 focus:ring-2 focus:ring-sage flex-1'
-                    }, [
-                        React.createElement('option', { value: 'Models', key: 'models' }, '👩‍🦰 Models'),
-                        React.createElement('option', { value: 'Dogs', key: 'dogs' }, '🐶 Dogs')
-                    ])
-                ]),
-                
-                React.createElement('div', {
-                    className: 'grid grid-cols-1 md:grid-cols-2 gap-4',
-                    key: 'commands'
-                }, directorCommands[language][category].map((command, index) =>
-                    React.createElement('div', {
-                        key: index,
-                        className: 'glass p-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer script-copy hover:bg-blue-50/50 flex items-center space-x-3 text-lg font-medium',
-                        onClick: () => {
-                            navigator.clipboard.writeText(command);
-                        }
-                    }, [
-                        React.createElement('div', {
-                            className: 'w-8 h-8 bg-gradient-to-r from-blue-400 to-blue-500 rounded-lg flex items-center justify-center text-white font-bold text-sm',
-                            key: 'num'
-                        }, index + 1),
-                        
-                        React.createElement('span', { key: 'text' }, command)
-                    ])
-                ))
-            ]);
-        };
-
-        // Main App Component
-        const App = () => {
-            const [activeTab, setActiveTab] = useState('crm');
-
-            const renderTabContent = () => {
-                switch (activeTab) {
-                    case 'crm':
-                        return React.createElement(CRM, { key: 'crm' });
-                    case 'scripts':
-                        return React.createElement(ScriptsModule, { key: 'scripts' });
-                    case 'objections':
-                        return React.createElement(ObjectionBuster, { key: 'objections' });
-                    case 'director':
-                        return React.createElement(OnSetDirector, { key: 'director' });
-                    default:
-                        return React.createElement(CRM, { key: 'default' });
-                }
-            };
-
-            return React.createElement('div', { className: 'min-h-screen bg-gradient-to-b from-[#FAF9F6] to-[#F0EFEB]' }, [
-                React.createElement('div', {
-                    className: 'sticky top-0 z-40 glass backdrop-blur-xl border-b border-slate-100/50 pt-4 pb-4 px-6',
-                    key: 'navbar'
-                }, [
-                    React.createElement('div', {
-                        className: 'flex space-x-3 overflow-x-auto pb-1 -mb-1',
-                        style: { scrollbarWidth: 'none', msOverflowStyle: 'none' },
-                        key: 'tabs'
-                    }, [
-                        ['crm', '👥 CRM', 'Lead Tracker'],
-                        ['scripts', '📧 Scripts', 'Sales Templates'],
-                        ['objections', '🛡️ Buster', 'Objection Handler'],
-                        ['director', '🎬 Director', 'On-Set Commands']
-                    ].map(([tabKey, icon, label]) =>
-                        React.createElement('button', {
-                            key: tabKey,
-                            onClick: () => setActiveTab(tabKey),
-                            className: `flex items-center space-x-2 px-4 py-3 rounded-2xl font-medium transition-all duration-200 shadow-sm ${
-                                activeTab === tabKey
-                                    ? 'bg-gradient-to-r from-sage to-emerald-500 text-white shadow-lg shadow-emerald-200/50'
-                                    : 'glass hover:bg-white/70 text-slate-700 hover:shadow-md hover:-translate-y-0.5'
-                            }`
-                        }, [
-                            React.createElement('span', { className: 'text-xl', key: 'icon' }, icon),
-                            React.createElement('span', {
-                                className: `${activeTab === tabKey ? 'font-semibold' : 'font-medium'} whitespace-nowrap`,
-                                key: 'label'
-                            }, label)
-                        ])
-                    ))
-                ]),
-                
-                React.createElement('div', { className: 'pb-20', key: 'content' }, renderTabContent())
-            ]);
-        };
-
-        // PWA Install Prompt
-        let deferredPrompt;
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-        });
-
-        // Mount React App
-        window.onload = () => {
-            const container = document.getElementById('root');
-            const root = ReactDOM.createRoot(container);
-            root.render(React.createElement(App, null));
-        };
-    </script>
+<body>
+
+<header>
+  <div class="logo">Packages</div>
+  <div class="lang-pills" id="pills"></div>
+</header>
+
+<div class="viewport" id="vp">
+  <div class="track" id="track"></div>
+</div>
+
+<div class="dots" id="dots"></div>
+
+<div class="copy-all-bar">
+  <button class="btn-copy-all" id="copyAll" onclick="copyAll()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+    Копировать все пакеты
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// DATA — editable fields stored per-lang per-pkg
+// ═══════════════════════════════════════════════════════
+const SK = 'pkg_data_v1';
+function load() { try { return JSON.parse(localStorage.getItem(SK))||{}; } catch { return {}; } }
+function save() { localStorage.setItem(SK, JSON.stringify(USER)); }
+let USER = load();
+
+const LANGS = ['🇷🇺 RU', '🇬🇧 EN', '🇮🇹 IT'];
+const LANG_KEYS = ['ru','en','it'];
+
+// Default data per lang
+const DEFAULT = {
+  ru: {
+    copyAll: 'Копировать все',
+    hint: 'Нажми на поле чтобы редактировать',
+    pkgs: [
+      {
+        tier:'Quick Session · 01',
+        name:'Il Momento',
+        slogan:'1 час. Одна история. Двадцать кадров.',
+        fields:{ dur:'1 час', photos:'15–20 фото', delivery:'48 ч', price:'€180–280' },
+        note:'базовая цена',
+        features:['Портреты · Личный бренд · Питомцы','Приватная галерея','Подходит для первого знакомства'],
+        feat: false
+      },
+      {
+        tier:'Deep Dive · 02',
+        name:'Il Racconto',
+        slogan:'Полная editorial-сессия.',
+        fields:{ dur:'3–4 часа', locations:'1–2 локации', photos:'40–60 фото', delivery:'72 ч', extra:'BTS-клип', price:'€450–700' },
+        note:'рекомендуемый пакет',
+        features:['Блогеры · Инфлюенсеры · Личный бренд','BTS-клип для Stories в подарок','Несколько локаций и образов'],
+        feat: true
+      },
+      {
+        tier:'Fashion & Brand · 03',
+        name:'La Campagna',
+        slogan:'Кампания, а не просто фотосессия.',
+        fields:{ dur:'Полдня / день', photos:'80–120 фото', rights:'Права на 1 год', price:'€900–1800' },
+        note:'включая art direction',
+        features:['Бренды · Бутики · Журналы','Art direction включён','Коммерческие права в подарок','Локации — мой выбор'],
+        feat: false
+      }
+    ]
+  },
+  en: {
+    copyAll: 'Copy all packages',
+    hint: 'Tap any field to edit',
+    pkgs: [
+      {
+        tier:'Quick Session · 01',
+        name:'Il Momento',
+        slogan:'One hour. One story. Twenty frames.',
+        fields:{ dur:'1 hour', photos:'15–20 photos', delivery:'48h delivery', price:'€180–280' },
+        note:'base rate',
+        features:['Portraits · Personal brand · Pets','Private gallery delivered','Perfect for a first session'],
+        feat: false
+      },
+      {
+        tier:'Deep Dive · 02',
+        name:'Il Racconto',
+        slogan:'A full editorial session.',
+        fields:{ dur:'3–4 hours', locations:'1–2 locations', photos:'40–60 photos', delivery:'72h delivery', extra:'BTS clip included', price:'€450–700' },
+        note:'most popular',
+        features:['Bloggers · Influencers · Personal brand','Behind-the-scenes clip for Stories','Multiple locations & looks'],
+        feat: true
+      },
+      {
+        tier:'Fashion & Brand · 03',
+        name:'La Campagna',
+        slogan:'A campaign, not just photos.',
+        fields:{ dur:'Half-day / full day', photos:'80–120 photos', rights:'1-year commercial rights', price:'€900–1800' },
+        note:'art direction included',
+        features:['Brands · Boutiques · Magazines','Art direction included','Commercial usage rights','Location scouting by me'],
+        feat: false
+      }
+    ]
+  },
+  it: {
+    copyAll: 'Copia tutti i pacchetti',
+    hint: 'Tocca un campo per modificarlo',
+    pkgs: [
+      {
+        tier:'Quick Session · 01',
+        name:'Il Momento',
+        slogan:'Un\'ora. Una storia. Venti scatti.',
+        fields:{ dur:'1 ora', photos:'15–20 foto', delivery:'48 ore', price:'€180–280' },
+        note:'tariffa base',
+        features:['Ritratti · Personal brand · Animali','Galleria privata inclusa','Perfetto per la prima sessione'],
+        feat: false
+      },
+      {
+        tier:'Deep Dive · 02',
+        name:'Il Racconto',
+        slogan:'Una sessione editoriale completa.',
+        fields:{ dur:'3–4 ore', locations:'1–2 location', photos:'40–60 foto', delivery:'72 ore', extra:'BTS clip incluso', price:'€450–700' },
+        note:'pacchetto consigliato',
+        features:['Blogger · Influencer · Personal brand','Clip dietro le quinte per le Stories','Più location e outfit'],
+        feat: true
+      },
+      {
+        tier:'Fashion & Brand · 03',
+        name:'La Campagna',
+        slogan:'Una campagna, non solo foto.',
+        fields:{ dur:'Mezza giornata / intera', photos:'80–120 foto', rights:'Diritti commerciali 1 anno', price:'€900–1800' },
+        note:'art direction inclusa',
+        features:['Brand · Boutique · Riviste','Art direction inclusa','Diritti commerciali in regalo','Scelta location da me'],
+        feat: false
+      }
+    ]
+  }
+};
+
+// Merge user overrides into defaults
+function getData(lang, pi, field) {
+  const u = USER[lang]?.[pi]?.[field];
+  return u !== undefined ? u : (DEFAULT[lang].pkgs[pi].fields[field] ?? '');
+}
+function setData(lang, pi, field, val) {
+  if (!USER[lang]) USER[lang] = {};
+  if (!USER[lang][pi]) USER[lang][pi] = {};
+  USER[lang][pi][field] = val;
+  save();
+}
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let cur = 0;
+
+// ═══════════════════════════════════════════════════════
+// BUILD UI
+// ═══════════════════════════════════════════════════════
+function build() {
+  // Pills
+  document.getElementById('pills').innerHTML = LANGS.map((l,i)=>
+    `<button class="lp${i===cur?' on':''}" onclick="goTo(${i})">${l}</button>`
+  ).join('');
+
+  // Dots
+  document.getElementById('dots').innerHTML = LANGS.map((_,i)=>
+    `<div class="dot${i===cur?' on':''}"></div>`
+  ).join('');
+
+  // Track
+  document.getElementById('track').innerHTML = LANG_KEYS.map((lk,li)=>`
+    <div class="lang-panel" id="panel-${li}">
+      <div class="edit-hint">${DEFAULT[lk].hint}</div>
+      ${DEFAULT[lk].pkgs.map((p,pi)=>buildCard(lk,li,p,pi)).join('')}
+    </div>
+  `).join('');
+
+  updateTrack(false);
+  updateCopyAllLabel();
+}
+
+function buildCard(lk, li, p, pi) {
+  const fields = Object.entries(p.fields);
+  const fieldIcons = { dur:'⏱', photos:'📷', delivery:'📦', locations:'📍', extra:'🎬', rights:'©', price:'€', price_note:'·' };
+  const ei = { dur:'⏱', photos:'📷', delivery:'📦', locations:'📍', extra:'🎬', rights:'©' };
+
+  // Non-price fields
+  const metaFields = fields.filter(([k])=>k!=='price');
+  // Price
+  const priceEntry = fields.find(([k])=>k==='price');
+
+  const metaHtml = metaFields.map(([k,defVal])=>{
+    const val = getData(lk,pi,k);
+    const icon = ei[k]||'·';
+    return `<div class="ef" onclick="focusInp(event,'${lk}',${pi},'${k}')">
+      <span class="ef-icon">${icon}</span>
+      <input
+        data-lang="${lk}" data-pi="${pi}" data-field="${k}"
+        value="${esc(val)}"
+        oninput="onEdit(this)"
+        onfocus="autoW(this)"
+        onblur="autoW(this)"
+        style="--iw:${Math.max(20,val.length*7.5)}px"
+      >
+    </div>`;
+  }).join('');
+
+  const priceVal = priceEntry ? getData(lk, pi, priceEntry[0]) : '—';
+  const priceHtml = priceEntry ? `
+    <div class="pkg-price">
+      <input class="price-input"
+        data-lang="${lk}" data-pi="${pi}" data-field="${priceEntry[0]}"
+        value="${esc(priceVal)}"
+        oninput="onEdit(this)"
+        style="width:${Math.max(60,priceVal.length*17)}px"
+      >
+    </div>
+    <div class="pkg-pnote">${p.note}</div>
+  ` : '';
+
+  return `
+  <div class="pkg${p.feat?' feat':''}">
+    <div class="pkg-tier">${p.tier}</div>
+    <div class="pkg-name">${p.name}</div>
+    <div class="pkg-slogan">${p.slogan}</div>
+    <div class="ef-group">${metaHtml}</div>
+    ${priceHtml}
+    <div class="pkg-divider"></div>
+    <ul class="pkg-features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+    <button class="btn-copy" id="copy-${li}-${pi}" onclick="copyOne(${li},${pi},this)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Копировать
+    </button>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════
+function goTo(i, animate=true) {
+  cur = i;
+  updateTrack(animate);
+  // Update pills
+  document.querySelectorAll('.lp').forEach((el,j)=>el.classList.toggle('on',j===i));
+  document.querySelectorAll('.dot').forEach((el,j)=>el.classList.toggle('on',j===i));
+  updateCopyAllLabel();
+}
+
+function updateTrack(animate) {
+  const t = document.getElementById('track');
+  t.style.transition = animate ? 'transform 0.38s cubic-bezier(0.4,0,0.2,1)' : 'none';
+  t.style.transform = `translateX(${-cur*100}%)`;
+}
+
+function updateCopyAllLabel() {
+  const lk = LANG_KEYS[cur];
+  document.getElementById('copyAll').querySelector('span') ||
+    document.getElementById('copyAll').lastChild;
+  // just update text node
+  const btn = document.getElementById('copyAll');
+  btn.childNodes[btn.childNodes.length-1].textContent = ' ' + DEFAULT[lk].copyAll;
+}
+
+// ═══════════════════════════════════════════════════════
+// EDIT
+// ═══════════════════════════════════════════════════════
+function esc(s) { return String(s).replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+function focusInp(e, lk, pi, field) {
+  const inp = e.currentTarget.querySelector('input');
+  if(inp) { inp.focus(); inp.select(); }
+}
+
+function onEdit(inp) {
+  const {lang,pi,field} = inp.dataset;
+  setData(lang, parseInt(pi), field, inp.value);
+  autoW(inp);
+}
+
+function autoW(inp) {
+  const v = inp.value || inp.placeholder || '';
+  if(inp.classList.contains('price-input')) {
+    inp.style.width = Math.max(60, v.length*17) + 'px';
+  } else {
+    inp.style.setProperty('--iw', Math.max(20, v.length*7.5)+'px');
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// COPY
+// ═══════════════════════════════════════════════════════
+function pkgText(lk, pi) {
+  const p = DEFAULT[lk].pkgs[pi];
+  const fields = Object.entries(p.fields);
+  const metaLines = fields
+    .filter(([k])=>k!=='price')
+    .map(([k])=>getData(lk,pi,k))
+    .join(' · ');
+  const price = fields.find(([k])=>k==='price');
+  const priceVal = price ? getData(lk,pi,price[0]) : '';
+
+  return `${p.name} — ${p.slogan.replace(/'/g,"'")}\n${metaLines}\n${priceVal} · ${p.note}\n\n${p.features.join('\n')}`;
+}
+
+function allText(li) {
+  const lk = LANG_KEYS[li];
+  return DEFAULT[lk].pkgs.map((_,pi)=>pkgText(lk,pi)).join('\n\n---\n\n');
+}
+
+function copyOne(li, pi, btn) {
+  const lk = LANG_KEYS[li];
+  navigator.clipboard.writeText(pkgText(lk,pi)).then(()=>{
+    btn.classList.add('copied');
+    const orig = btn.innerHTML;
+    btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Скопировано`;
+    setTimeout(()=>{ btn.classList.remove('copied'); btn.innerHTML = orig; }, 2000);
+  }).catch(()=>showToast('Ошибка копирования'));
+}
+
+function copyAll() {
+  const btn = document.getElementById('copyAll');
+  navigator.clipboard.writeText(allText(cur)).then(()=>{
+    btn.classList.add('copied');
+    const orig = btn.innerHTML;
+    btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Скопировано!`;
+    showToast('Все 3 пакета скопированы');
+    setTimeout(()=>{ btn.classList.remove('copied'); btn.innerHTML = orig; }, 2500);
+  }).catch(()=>showToast('Ошибка копирования'));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'), 2000);
+}
+
+// ═══════════════════════════════════════════════════════
+// SWIPE
+// ═══════════════════════════════════════════════════════
+let ts=0, tx=0, ty=0, dragging=false, dir=null;
+const vp = document.getElementById('vp');
+
+vp.addEventListener('touchstart', e=>{
+  ts = Date.now(); tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  dragging = false; dir = null;
+}, {passive:true});
+
+vp.addEventListener('touchmove', e=>{
+  const dx = e.touches[0].clientX - tx;
+  const dy = e.touches[0].clientY - ty;
+  if(!dir) dir = Math.abs(dx)>Math.abs(dy) ? 'h' : 'v';
+  if(dir==='h') {
+    dragging = true;
+    const track = document.getElementById('track');
+    const base = -cur*100;
+    const pct = (dx / vp.offsetWidth)*100;
+    track.style.transition = 'none';
+    track.style.transform = `translateX(calc(${base}% + ${dx}px))`;
+  }
+}, {passive:true});
+
+vp.addEventListener('touchend', e=>{
+  if(!dragging) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  const dt = Date.now()-ts;
+  const fast = dt<250 && Math.abs(dx)>40;
+  const far  = Math.abs(dx) > vp.offsetWidth*0.35;
+  if((fast||far) && dx<0 && cur<LANGS.length-1) goTo(cur+1);
+  else if((fast||far) && dx>0 && cur>0) goTo(cur-1);
+  else goTo(cur);
+  dragging = false;
+}, {passive:true});
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+build();
+</script>
 </body>
 </html>
